@@ -5,12 +5,12 @@ import config from '../../config';
 import ApiError from '../../errors/ApiError';
 import { jwtHelpers } from '../../helpers/jwtHelpers';
 
-const optionalAuth =
-  () => async (req: Request, res: Response, next: NextFunction) => {
+const optionalAuth = () => async (req: Request, res: Response, next: NextFunction) => {
     let verifiedUser = null;
     try {
       const authHeader = req.headers.authorization;
       const token = authHeader ? authHeader.split(' ')[1] : null;
+      console.log({ token });
 
       // If no token is present, continue without verification
       if (!token) {

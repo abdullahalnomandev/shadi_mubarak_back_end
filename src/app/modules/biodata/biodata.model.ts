@@ -108,6 +108,9 @@ const BioDataSchema = new Schema<IBiodata, BioDataModel>(
           type: String,
           required: true,
         },
+        reasonForDivorce: {
+          type: String,
+        },
         // Male-specific fields
         canKeepWifeInVeil: {
           type: String,

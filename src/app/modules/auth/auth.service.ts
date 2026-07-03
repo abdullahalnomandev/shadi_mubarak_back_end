@@ -44,7 +44,7 @@ const loginUser = async (payload: ILoginUser): Promise<ILoginUserResponse> => {
   // Verify user existence
   const user = await User.isUserExist(userEmail);
   if (!user) {
-    throw new ApiError(httpStatus.NOT_FOUND, 'User does not exist');
+    throw new ApiError(httpStatus.NOT_FOUND, 'ইমেইল  সঠিক নয়।');
   }
 
   // Validate password
@@ -53,7 +53,7 @@ const loginUser = async (payload: ILoginUser): Promise<ILoginUserResponse> => {
     user.password &&
     !(await User.isPasswordMatch(password as string, user.password))
   ) {
-    throw new ApiError(httpStatus.UNAUTHORIZED, 'Password is incorrect');
+    throw new ApiError(httpStatus.UNAUTHORIZED, 'পাসওয়ার্ড সঠিক নয়।');
   }
 
   // Extract user data for token generation
@@ -311,7 +311,7 @@ const refreshToken = async (token: string): Promise<IRefreshTokenResponse> => {
   const isUserExist = await User.isUserExist(email);
 
   if (!isUserExist) {
-    throw new ApiError(httpStatus.NOT_FOUND, 'User does not exist');
+    throw new ApiError(httpStatus.NOT_FOUND, 'ইমেইল সঠিক নয়।');
   }
 
   // generate new token
@@ -356,7 +356,7 @@ const changePassword = async (
 const forgetPassword = async (email: string): Promise<void> => {
   const user = await User.isUserExist(email);
   if (!user) {
-    throw new ApiError(httpStatus.NOT_FOUND, 'User does not exist');
+    throw new ApiError(httpStatus.NOT_FOUND, 'ইমেইল সঠিক নয়।');
   }
 
   const token = jwtHelpers.createToken(

@@ -155,6 +155,8 @@ const getBioDataById = async ({
 }): Promise<IBiodata | null> => {
   let projection: any = { contact: 0 };
 
+  console.log({ userId });
+
   if (userId) {
     // Do the two look‑ups in parallel
     const [purchased, user] = await Promise.all([

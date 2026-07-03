@@ -44,8 +44,6 @@ const getSingleBioData = catchAsync(async (req: Request, res: Response) => {
   const { id } = req.params;
   const userId = req?.user?.id;
 
-  console.log({ userId });
-
   const result = await BioDataService.getBioDataById({ id, userId });
   sendResponse<IBiodata>(res, {
     statusCode: httpStatus.OK,
